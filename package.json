@@ -1,0 +1,13 @@
+{
+  "name": "pericare-backend",
+  "version": "1.0.0",
+  "description": "PeriCare Backend API",
+  "private": true,
+  "scripts": {
+    "build": "cd backend && npm install",
+    "start": "cd backend && npm start"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

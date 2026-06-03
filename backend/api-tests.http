@@ -1,0 +1,208 @@
+### Health Check
+GET http://localhost:5000/
+
+###
+
+### ============================================
+### DAILY LOGS TESTS
+### ============================================
+
+### Create Daily Log (Today)
+POST http://localhost:5000/api/logs/daily
+Content-Type: application/json
+
+{
+  "energy": 4,
+  "mood": "good",
+  "movement": 75,
+  "nutrition": 80
+}
+
+###
+
+### Create Daily Log (Yesterday)
+POST http://localhost:5000/api/logs/daily
+Content-Type: application/json
+
+{
+  "energy": 3,
+  "mood": "okay",
+  "movement": 50,
+  "nutrition": 60,
+  "date": "2026-01-25"
+}
+###
+### Create Daily Log 
+POST http://localhost:5000/api/logs/daily
+Content-Type: application/json
+
+{
+  "energy": 5,
+  "mood": "great",
+  "movement": 90,
+  "nutrition": 85,
+  "date": "2026-01-27"
+}
+###
+### Create Daily Log 
+POST http://localhost:5000/api/logs/daily
+Content-Type: application/json
+
+{
+  "energy": 4,
+  "mood": "good",
+  "movement": 75,
+  "nutrition": 80,
+  "date": "2026-01-26"
+}
+###
+### Create Daily Log 
+POST http://localhost:5000/api/logs/daily
+Content-Type: application/json
+
+{
+  "energy": 3,
+  "mood": "okay",
+  "movement": 60,
+  "nutrition": 70,
+  "date": "2026-01-25"
+}
+###
+
+### Get All Logs
+GET http://localhost:5000/api/logs/daily
+
+###
+
+### Get Latest Log
+GET http://localhost:5000/api/logs/daily/latest
+
+###
+
+### Get Logs with Date Range
+GET http://localhost:5000/api/logs/daily?startDate=2026-01-20&endDate=2026-01-27
+
+###
+
+### ============================================
+### CYCLE TRACKING TESTS
+### ============================================
+
+### Log Period Start (Current - Jan 20)
+POST http://localhost:5000/api/cycle/update
+Content-Type: application/json
+
+{
+  "periodStartDate": "2026-01-20",
+  "notes": "Normal flow, slight cramps"
+}
+
+###
+
+### Add Previous Cycle (December)
+POST http://localhost:5000/api/cycle/update
+Content-Type: application/json
+
+{
+  "periodStartDate": "2025-12-22",
+  "notes": "Heavy flow first day"
+}
+
+###
+
+### Add Previous Cycle (November)
+POST http://localhost:5000/api/cycle/update
+Content-Type: application/json
+
+{
+  "periodStartDate": "2025-11-24",
+  "notes": "Regular cycle"
+}
+
+###
+
+### Get Current Cycle Phase
+GET http://localhost:5000/api/cycle/current
+
+###
+
+### Get Full Cycle History
+GET http://localhost:5000/api/cycle/history
+
+###
+
+### Get Limited Cycle History (Last 2)
+GET http://localhost:5000/api/cycle/history?limit=2
+
+###
+
+### ============================================
+### PLANT GARDEN TESTS
+### ============================================
+
+### Get Plant Status
+GET http://localhost:5000/api/plant/status
+
+###
+
+### Calculate Plant Score (run after creating some logs)
+POST http://localhost:5000/api/plant/calculate
+
+###
+
+### Reset Plant Month (optional - starts a new plant)
+POST http://localhost:5000/api/plant/reset-month
+
+###
+
+### Get Monthly Stats
+GET http://localhost:5000/api/plant/monthly-stats
+
+###
+
+### ============================================
+### PHASE 3: UPDATED CYCLE TESTS
+### ============================================
+
+### Get Phase Info (NEW - for frontend)
+GET http://localhost:5000/api/cycle/phase-info
+
+###
+
+### Test Updated Phase Calculation
+GET http://localhost:5000/api/cycle/current
+
+###
+
+### ============================================
+### PHASE 4: MONTHLY REPORTS
+### ============================================
+
+### Generate Monthly Report (current month)
+POST http://localhost:5000/api/reports/generate
+Content-Type: application/json
+
+{}
+
+###
+
+### Generate Report for Specific Month
+POST http://localhost:5000/api/reports/generate
+Content-Type: application/json
+
+{
+  "month": 1,
+  "year": 2026
+}
+
+###
+
+### Get Latest Report
+GET http://localhost:5000/api/reports/latest
+
+###
+
+### Get All Reports
+GET http://localhost:5000/api/reports
+
+###
